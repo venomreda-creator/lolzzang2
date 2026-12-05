@@ -33,7 +33,7 @@
             <span class="nav-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" /><rect x="13.5" y="3.5" width="7" height="4" rx="1.5" stroke="currentColor" stroke-width="1.6" /><rect x="13.5" y="10.5" width="7" height="10" rx="1.5" stroke="currentColor" stroke-width="1.6" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" /></svg>
             </span>
-            <span>주간 분석</span>
+            <span>전적 분석</span>
             <span class="nav-current" aria-hidden="true"></span>
           </button>
           <button class="nav-link" type="button" data-view="champions">
@@ -41,6 +41,13 @@
               <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2 14.6 9l6.3.6-4.8 4.2 1.4 6.1L12 16.7l-5.5 3.2 1.4-6.1-4.8-4.2L9.4 9 12 3.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg>
             </span>
             <span>스킬 도감</span>
+            <span class="nav-current" aria-hidden="true"></span>
+          </button>
+          <button class="nav-link" type="button" data-view="draft">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5h6v6H4zM14 5.5h6v6h-6zM4 15.5h6v4H4zM14 15.5h6v4h-6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><path d="M10 8.5h4M7 11.5v4M17 11.5v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+            </span>
+            <span>픽 추천</span>
             <span class="nav-current" aria-hidden="true"></span>
           </button>
           <button class="nav-link" type="button" data-action="accounts">
@@ -62,6 +69,7 @@
           <span id="nextResetLabel">매주 월요일 00:00 KST</span>
           <div class="week-progress"><span id="weekProgress"></span></div>
           <div class="week-progress-label"><span>주간 진행도</span><span id="weekProgressText">—</span></div>
+          <div class="week-progress-label"><span>월간 초기화</span><span id="nextMonthResetLabel">매월 1일 00:00 KST</span></div>
         </div>
         <div class="sidebar-foot">
           <span class="mini-mark">R</span>
@@ -73,7 +81,7 @@
         <header class="topbar">
           <div class="breadcrumb">
             <span>RIFT LAB</span><span class="breadcrumb-slash">/</span>
-            <strong id="breadcrumbTitle">주간 분석</strong>
+            <strong id="breadcrumbTitle">전적 분석</strong>
           </div>
           <div class="topbar-actions">
             <span class="source-badge demo" id="sourceBadge">
@@ -90,14 +98,14 @@
           <div class="page-heading overview-heading">
             <div>
               <div class="eyebrow"><span class="eyebrow-line"></span>PERSONAL PRACTICE DASHBOARD</div>
-              <h1>이번 주, 더 나은 <span>한 수</span></h1>
+              <h1><span id="overviewPeriodWord">이번 주</span>, 더 나은 <span>한 수</span></h1>
               <p class="page-subtitle">플레이를 돌아보고, 다음 라인전을 준비해 보세요.</p>
             </div>
             <div class="week-pill">
               <span class="week-pill-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.5" /><path d="M7.5 3.5v3M16.5 3.5v3M4 9.5h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
               </span>
-              <span><small>주간 집계 기간</small><strong id="weekRangeLabel">불러오는 중</strong></span>
+              <span><small id="weekPillSmall">주간 집계 기간</small><strong id="weekRangeLabel">불러오는 중</strong></span>
               <span class="week-pill-caret" aria-hidden="true">⌄</span>
             </div>
           </div>
@@ -116,6 +124,10 @@
               <button type="button" class="queue-chip selected" data-queue-group="normal" aria-pressed="true">
                 <span class="queue-dot normal"></span>일반 게임
               </button>
+            </div>
+            <div class="period-toggle" role="group" aria-label="집계 기간">
+              <button type="button" class="period-chip selected" data-period="week" aria-pressed="true">주간</button>
+              <button type="button" class="period-chip" data-period="month" aria-pressed="false">월간</button>
             </div>
             <span class="filter-hint"><span class="filter-hint-dot"></span>계정별 합산</span>
           </div>
@@ -143,6 +155,18 @@
             </article>
           </div>
 
+          <section class="panel coaching-panel" aria-labelledby="coachingTitle">
+            <div class="panel-heading">
+              <div><div class="section-kicker" id="coachingKicker">WEEKLY COACHING</div><h2 id="coachingTitle">이번 주 연습 조언</h2></div>
+              <span class="coaching-coverage" id="coachingCoverage">전적을 불러오면 분석합니다</span>
+            </div>
+            <div class="coaching-grid" id="coachingList"></div>
+            <div class="coaching-footnote" id="coachingFootnote">
+              <span class="footnote-mark">i</span>
+              <span>조언은 전적에서 찾은 패턴입니다. 표본이 적거나 타임라인 자료가 없으면 참고용으로만 확인하세요.</span>
+            </div>
+          </section>
+
           <div class="dashboard-grid">
             <section class="panel champion-performance">
               <div class="panel-heading">
@@ -162,7 +186,7 @@
                 <div class="empty-state table-empty" id="championEmpty" hidden>
                   <span class="empty-symbol">✦</span>
                   <strong>아직 기록된 경기가 없어요</strong>
-                  <span>이번 주 경기를 플레이하면 챔피언 통계가 여기에 표시됩니다.</span>
+                  <span id="championEmptyCopy">이번 주 경기를 플레이하면 챔피언 통계가 여기에 표시됩니다.</span>
                 </div>
               </div>
               <div class="panel-footnote">
@@ -174,11 +198,11 @@
             <div class="side-stack">
               <section class="panel activity-panel">
                 <div class="panel-heading compact">
-                  <div><div class="section-kicker">WEEKLY ACTIVITY</div><h2>경기 흐름</h2></div>
+                  <div><div class="section-kicker" id="activityKicker">WEEKLY ACTIVITY</div><h2>경기 흐름</h2></div>
                   <span class="chart-legend"><i></i>경기 수</span>
                 </div>
                 <div class="activity-summary">
-                  <strong id="activityGames">—</strong><span>이번 주 경기</span>
+                  <strong id="activityGames">—</strong><span id="activityGamesLabel">이번 주 경기</span>
                   <span class="activity-trend" id="activityTrend">KST · 월요일 초기화</span>
                 </div>
                 <div class="week-chart" id="weekChart" aria-label="요일별 경기 수"></div>
@@ -222,7 +246,7 @@
 
           <footer class="page-footer">
             <span>RIFT LAB <i>·</i> 개인 연습 대시보드</span>
-            <span>주간 기준 <strong>월요일 00:00 KST</strong></span>
+            <span>주간 <strong>월요일</strong> · 월간 <strong>1일</strong> 00:00 KST 초기화</span>
           </footer>
         </section>
 
@@ -260,13 +284,73 @@
               <div class="skill-grid" id="skillGrid"></div>
               <div class="data-source-note">
                 <span class="source-note-icon">i</span>
-                <p>기본 설명·사거리·재사용 대기시간은 Data Dragon 기준입니다. 패시브 상세 설명과 수치는 CommunityDragon의 최신 한국어 게임 데이터를 보강해 표시하며, 피해 유형은 확인할 수 없으면 <strong>미확인</strong>으로 안내합니다.</p>
+                <p>기본 설명·사거리·재사용 대기시간은 Data Dragon 기준입니다. 숫자가 포함된 패시브·Q/W/E/R 상세 설명은 CommunityDragon의 최신 한국어 게임 데이터를 해석해 표시하며, 수치를 확인할 수 없으면 <strong>수치 미확인</strong>으로 안내합니다.</p>
               </div>
             </div>
           </div>
           <footer class="page-footer">
             <span>RIFT LAB <i>·</i> 챔피언 스킬 도감</span>
             <span>스킬 수치는 게임 내 패치에 따라 달라질 수 있습니다.</span>
+          </footer>
+        </section>
+
+        <section class="view" id="draftView" hidden>
+          <div class="page-heading draft-page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>MANUAL DRAFT COACH</div>
+              <h1>우리 팀에 맞는 <span>픽 찾기</span></h1>
+              <p class="page-subtitle">아군·상대 챔피언을 입력하면 역할 적합도와 조합 보완점을 기준으로 추천합니다.</p>
+            </div>
+            <div class="draft-role-control">
+              <label for="draftRole">내 포지션</label>
+              <select id="draftRole">
+                <option value="TOP">탑</option>
+                <option value="JUNGLE">정글</option>
+                <option value="MIDDLE" selected>미드</option>
+                <option value="BOTTOM">바텀</option>
+                <option value="UTILITY">서포터</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="draft-layout">
+            <div class="draft-input-column">
+              <section class="panel draft-team-panel ally-panel">
+                <div class="draft-team-heading">
+                  <div><div class="section-kicker">YOUR TEAM</div><h2>아군 선택</h2></div>
+                  <span class="draft-team-count" id="allyCount">0 / 4</span>
+                </div>
+                <div class="draft-slot-grid" id="allySlots"></div>
+              </section>
+
+              <section class="panel draft-team-panel enemy-panel">
+                <div class="draft-team-heading">
+                  <div><div class="section-kicker">OPPONENTS</div><h2>상대 선택</h2></div>
+                  <span class="draft-team-count" id="enemyCount">0 / 5</span>
+                </div>
+                <div class="draft-slot-grid" id="enemySlots"></div>
+              </section>
+
+              <div class="draft-input-actions">
+                <span>각 슬롯을 눌러 챔피언을 직접 선택하세요.</span>
+                <button type="button" id="resetDraftButton">초기화</button>
+              </div>
+            </div>
+
+            <section class="panel draft-result-panel">
+              <div class="panel-heading draft-result-heading">
+                <div><div class="section-kicker">PICK RECOMMENDATIONS</div><h2>추천 챔피언</h2></div>
+                <span class="draft-role-badge" id="draftRoleBadge">미드</span>
+              </div>
+              <div class="draft-needs" id="draftNeeds"></div>
+              <div class="draft-recommendations" id="draftRecommendations"></div>
+              <p class="draft-note">역할·팀 조합 태그와 충분한 표본이 있는 본인 전적을 바탕으로 한 참고 추천입니다. 정확한 상성 승률이나 승리를 보장하지 않습니다.</p>
+            </section>
+          </div>
+
+          <footer class="page-footer">
+            <span>RIFT LAB <i>·</i> 수동 드래프트 도우미</span>
+            <span>픽은 최종적으로 본인의 숙련도와 팀 전략에 맞춰 선택하세요.</span>
           </footer>
         </section>
       </main>
@@ -295,6 +379,33 @@
           <button class="button-primary" type="submit">계정 저장 <span>↗</span></button>
         </div>
       </form>
+    </dialog>
+
+    <dialog class="draft-picker-dialog" id="draftPickerDialog" aria-labelledby="draftPickerTitle">
+      <div class="draft-picker-shell">
+        <div class="draft-picker-dialog-heading">
+          <div><div class="section-kicker">CHAMPION PICK</div><h2 id="draftPickerTitle">챔피언 선택</h2></div>
+          <button class="dialog-close" type="button" id="closeDraftPickerButton" aria-label="닫기">×</button>
+        </div>
+        <label class="draft-picker-search">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7" /><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+          <input id="draftChampionSearch" type="search" placeholder="챔피언 검색" autocomplete="off" />
+        </label>
+        <div class="draft-filter-section">
+          <span>포지션 추천</span>
+          <div class="draft-filter-chips" id="draftPositionFilters"></div>
+        </div>
+        <div class="draft-filter-section">
+          <span>역할군</span>
+          <div class="draft-filter-chips" id="draftClassFilters"></div>
+        </div>
+        <div class="draft-result-count" id="draftResultCount">챔피언 0명</div>
+        <div class="draft-champion-grid" id="draftChampionGrid" role="listbox" aria-label="챔피언 선택"></div>
+        <div class="draft-picker-footer">
+          <span>포지션 필터는 챔피언 역할군 기반 추정입니다.</span>
+          <button type="button" class="button-quiet" id="clearDraftSlotButton">이 슬롯 비우기</button>
+        </div>
+      </div>
     </dialog>
   </body>
 </html>
